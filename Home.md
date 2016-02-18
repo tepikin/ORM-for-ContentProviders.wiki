@@ -39,16 +39,36 @@ bundle.putString("messageText","test");
 bundle.putString("custom_field_name",10);
 
                                                          // XXX usage here - one row for convert. 
-MyObject object = cursorToObject(cursor, MyObject.class);// now Object contains values from bundle.
+MyObject object = cursorToObject(bundle , MyObject.class);// now Object contains values from bundle.
                                                          // object.messageCount == 10.
                                                          // object.messageText == "test".
 ```
 
-###1.2)Entity annitations
+### 1.ii Entity annotations
+
+You mast anotated fields as @MappedField for applay mapping for it.
+Not Annotated fields not used in mapping.
+You may set custom name for field used in mapper as
+```java
+    @MappedField(name = "date_1")  //set mapped field name
+    private Date date = new Date();
+```
+
+You may us singl arrow for mapping (jast get field from object `isMappedIn = false`, or just set in)
+```java
+    @MappedField(isMappedOut = false) //is field mast mapped from this object to othes
+    private int id = 1;
+
+    @MappedField(isMappedIn = false) //is field mast get values to this object from othes
+    private int id = 1;
+```
+
+---
+Example
 ```java
 public class Entity {
-    @MappedField  //set field used for mapping
-    private String text = "text";
+    @MappedField  //set field used for mapping with name "text"
+    private String text = "text1";
 
     @MappedField(name = "date_1")  //set mapped field name
     private Date date = new Date();
@@ -61,6 +81,8 @@ public class Entity {
 
    @MappedField(isMappedIn = false;isMappedOut = false) //equal not mapped field
     private int id = 1;
+
+    private int id = 1; //not mapped field
 
 }
 ```
