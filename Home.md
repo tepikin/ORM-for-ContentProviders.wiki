@@ -38,10 +38,10 @@ Bundle bundle = new Bundle();
 bundle.putString("messageText","test");
 bundle.putString("custom_field_name",10);
 
-                                                         // XXX usage here - one row for convert. 
-MyObject object = cursorToObject(bundle , MyObject.class);// now Object contains values from bundle.
-                                                         // object.messageCount == 10.
-                                                         // object.messageText == "test".
+                                                                       // XXX usage here - one row for convert. 
+MyObject object = MapperHelper.cursorToObject(bundle , MyObject.class);// now Object contains values from bundle.
+                                                                       // object.messageCount == 10.
+                                                                       // object.messageText == "test".
 ```
 
 ### 1.ii Entity annotations
