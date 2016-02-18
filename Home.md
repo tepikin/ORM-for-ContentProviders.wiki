@@ -46,8 +46,9 @@ MyObject object = cursorToObject(bundle , MyObject.class);// now Object contains
 
 ### 1.ii Entity annotations
 
-You mast anotated fields as @MappedField for applay mapping for it.
+You mast anotated fields as `@MappedField` for applay mapping for it.
 Not Annotated fields not used in mapping.
+
 You may set custom name for field used in mapper as
 ```java
     @MappedField(name = "date_1")  //set mapped field name
